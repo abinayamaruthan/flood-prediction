@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Flood Command Center</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet Map -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+</head>
+
+<body>
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        🌊
+        <div>
+            <h2>FloodGuard</h2>
+            <span>AI Command Center</span>
+        </div>
+    </div>
+
+    <nav>
+
+        <button class="nav-btn active" onclick="showSection('dashboard')">
+            🏠 Dashboard
+        </button>
+
+        <button class="nav-btn" onclick="showSection('prediction')">
+            🧠 Flood Prediction
+        </button>
+
+        <button class="nav-btn" onclick="showSection('simulator')">
+            🎮 What-If Simulator
+        </button>
+
+        <button class="nav-btn" onclick="showSection('drainage')">
+            🚧 Drainage Monitor
+        </button>
+
+        <button class="nav-btn" onclick="showSection('map-section')">
+            🗺️ Risk Map
+        </button>
+
+        <button class="nav-btn" onclick="showSection('reports')">
+            📱 Citizen Reports
+        </button>
+
+        <button class="nav-btn" onclick="showSection('routes')">
+            🚑 Safe Routes
+        </button>
+
+        <button class="nav-btn" onclick="showSection('authority')">
+            🏛️ Authority Panel
+        </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <div class="system-status">
+            <span class="online-dot"></span>
+            System Online
+        </div>
+
+        <p>Last updated: Just now</p>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="main-content">
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+
+        <div>
+            <h1>Flood Command Center</h1>
+            <p id="currentDate">Live Civic Flood Monitoring</p>
+        </div>
+
+        <div class="top-actions">
+
+            <select id="locationSelect">
+                <option>Chennai</option>
+                <option>Coimbatore</option>
+                <option>Cuddalore</option>
+                <option>Madurai</option>
+                <option>Trichy</option>
+            </select>
+
+            <button class="notification-btn">
+                🔔
+                <span class="notification-count">3</span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================================
+         DASHBOARD
+    ================================================= -->
+
+    <section id="dashboard" class="page-section active-section">
+
+        <div class="welcome-box">
+
+            <div>
+                <p class="small-label">LIVE FLOOD MONITORING</p>
+
+                <h2>
+                    Good afternoon, Authority Team 👋
+                </h2>
+
+                <p>
+                    Here's the current flood situation and AI-generated
+                    civic recommendations.
+                </p>
+            </div>
+
+            <div class="live-badge">
+                ● LIVE
+            </div>
+
+        </div>
+
+
+        <!-- RISK SUMMARY -->
+
+        <div class="dashboard-grid">
+
+            <div class="risk-card critical">
+
+                <div class="card-top">
+                    <span>Overall Flood Risk</span>
+                    <span>⚠️</span>
+                </div>
+
+                <h1 id="riskLevel">HIGH</h1>
+
+                <div class="risk-progress">
+                    <div id="riskBar" style="width: 78%;"></div>
+                </div>
+
+                <p>
+                    Risk Score:
+                    <strong id="riskScore">78%</strong>
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="card-icon">🌧️</div>
+
+                <p>Rainfall</p>
+
+                <h2 id="rainfallValue">
+                    142 mm
+                </h2>
+
+                <span class="danger-text">
+                    ↑ Heavy rainfall expected
+                </span>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="card-icon">🌊</div>
+
+                <p>Water Level</p>
+
+                <h2 id="waterLevelValue">
+                    4.8 m
+                </h2>
+
+                <span class="danger-text">
+                    ↑ Rising rapidly
+                </span>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="card-icon">🚧</div>
+
+                <p>Drainage Stress</p>
+
+                <h2 id="drainageValue">
+                    82%
+                </h2>
+
+                <span class="warning-text">
+                    ⚠️ High stress
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- WHY RISK IS RISING -->
+
+        <div class="two-column">
+
+            <div class="panel">
+
+                <div class="panel-title">
+                    <div>
+                        <h2>🧠 Why is the risk increasing?</h2>
+                        <p>AI Risk Analysis</p>
+                    </div>
+
+                    <span class="ai-tag">AI ANALYSIS</span>
+                </div>
+
+
+                <div class="reason-list">
+
+                    <div class="reason danger">
+                        <span>🌧️</span>
+
+                        <div>
+                            <strong>Heavy rainfall expected</strong>
+                            <p>
+                                120–160 mm rainfall predicted
+                                in the next 24 hours.
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div class="reason warning">
+                        <span>🌊</span>
+
+                        <div>
+                            <strong>Water level rising</strong>
+                            <p>
+                                Water level increased by
+                                32 cm in the last hour.
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div class="reason warning">
+                        <span>🚧</span>
+
+                        <div>
+                            <strong>Drainage stress detected</strong>
+                            <p>
+                                Zone 4 drainage capacity is
+                                currently 82% stressed.
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div class="reason danger">
+                        <span>🏘️</span>
+
+                        <div>
+                            <strong>High population vulnerability</strong>
+                            <p>
+                                Dense residential area detected
+                                near the risk zone.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- AI ACTION -->
+
+            <div class="panel action-panel">
+
+                <div class="panel-title">
+
+                    <div>
+                        <h2>🏛️ AI Civic Recommendation</h2>
+                        <p>What authorities should do now</p>
+                    </div>
+
+                </div>
+
+
+                <div class="priority-action">
+
+                    <span class="priority-number">01</span>
+
+                    <div>
+                        <strong>Clear Zone 4 Drainage</strong>
+
+                        <p>
+                            Drainage blockage may increase
+                            waterlogging within 45 minutes.
+                        </p>
+                    </div>
+
+                    <span class="priority-badge critical-badge">
+                        URGENT
+                    </span>
+
+                </div>
+
+
+                <div class="priority-action">
+
+                    <span class="priority-number">02</span>
+
+                    <div>
+                        <strong>Alert Nearby Residents</strong>
+
+                        <p>
+                            Send early warning to residents
+                            within the affected zone.
+                        </p>
+                    </div>
+
+                    <span class="priority-badge">
+                        HIGH
+                    </span>
+
+                </div>
+
+
+                <div class="priority-action">
+
+                    <span class="priority-number">03</span>
+
+                    <div>
+                        <strong>Prepare Shelter A</strong>
+
+                        <p>
+                            Prepare emergency shelter
+                            for possible evacuation.
+                        </p>
+                    </div>
+
+                    <span class="priority-badge">
+                        MEDIUM
+                    </span>
+
+                </div>
+
+                <button class="primary-btn" onclick="showSection('authority')">
+                    View Complete Action Plan →
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK FEATURES -->
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Quick Monitoring</h2>
+                <p>Current environmental conditions</p>
+            </div>
+
+        </div>
+
+
+        <div class="monitor-grid">
+
+            <div class="monitor-card">
+
+                <span>☁️</span>
+
+                <div>
+                    <p>Humidity</p>
+                    <h3>89%</h3>
+                </div>
+
+                <strong class="warning-text">HIGH</strong>
+
+            </div>
+
+
+            <div class="monitor-card">
+
+                <span>💧</span>
+
+                <div>
+                    <p>Soil Moisture</p>
+                    <h3>91%</h3>
+                </div>
+
+                <strong class="danger-text">SATURATED</strong>
+
+            </div>
+
+
+            <div class="monitor-card">
+
+                <span>🌡️</span>
+
+                <div>
+                    <p>Temperature</p>
+                    <h3>27°C</h3>
+                </div>
+
+                <strong>NORMAL</strong>
+
+            </div>
+
+
+            <div class="monitor-card">
+
+                <span>📈</span>
+
+                <div>
+                    <p>Water Rise Rate</p>
+                    <h3>+32 cm/hr</h3>
+                </div>
+
+                <strong class="danger-text">RISING</strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         FLOOD PREDICTION
+    ================================================= -->
+
+    <section id="prediction" class="page-section">
+
+        <div class="page-title">
+
+            <h1>🧠 Flood Prediction</h1>
+
+            <p>
+                Analyze environmental conditions and predict flood risk.
+            </p>
+
+        </div>
+
+
+        <div class="prediction-layout">
+
+            <div class="panel">
+
+                <h2>Environmental Conditions</h2>
+
+                <p class="subtitle">
+                    Enter current conditions
+                </p>
+
+
+                <div class="input-grid">
+
+                    <div class="input-group">
+
+                        <label>
+                            🌧️ Rainfall (mm)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="rainfallInput"
+                            value="142"
+                            min="0"
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>
+                            🌊 Water Level (m)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="waterInput"
+                            value="4.8"
+                            step="0.1"
+                            min="0"
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>
+                            🚧 Drainage Stress (%)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="drainageInput"
+                            value="82"
+                            min="0"
+                            max="100"
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>
+                            💧 Soil Moisture (%)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="soilInput"
+                            value="91"
+                            min="0"
+                            max="100"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="primary-btn full-btn"
+                    onclick="predictFlood()"
+                >
+                    🧠 Analyze Flood Risk
+                </button>
+
+            </div>
+
+
+            <div class="prediction-result panel">
+
+                <p class="small-label">
+                    PREDICTION RESULT
+                </p>
+
+                <div id="predictionIcon">
+                    ⚠️
+                </div>
+
+                <h1 id="predictionResult">
+                    HIGH RISK
+                </h1>
+
+                <p>
+                    Flood Probability
+                </p>
+
+                <div class="big-score" id="predictionScore">
+                    78%
+                </div>
+
+                <div id="predictionMessage">
+                    Current conditions indicate a high
+                    possibility of flooding.
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         WHAT IF SIMULATOR
+    ================================================= -->
+
+    <section id="simulator" class="page-section">
+
+        <div class="page-title">
+
+            <h1>🎮 What-If Flood Simulator</h1>
+
+            <p>
+                Simulate different situations and see how flood
+                risk changes.
+            </p>
+
+        </div>
+
+
+        <div class="simulator-grid">
+
+            <div class="panel simulator-controls">
+
+                <h2>Change Conditions</h2>
+
+                <p class="subtitle">
+                    Move the sliders and simulate a future scenario.
+                </p>
+
+
+                <div class="slider-group">
+
+                    <div class="slider-header">
+                        <label>🌧️ Rainfall</label>
+                        <strong>
+                            <span id="rainSliderValue">150</span> mm
+                        </strong>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="rainSlider"
+                        min="0"
+                        max="300"
+                        value="150"
+                        oninput="updateSliderValues()"
+                    >
+
+                </div>
+
+
+                <div class="slider-group">
+
+                    <div class="slider-header">
+                        <label>🌊 Water Level</label>
+
+                        <strong>
+                            <span id="waterSliderValue">4.5</span> m
+                        </strong>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="waterSlider"
+                        min="0"
+                        max="8"
+                        step="0.1"
+                        value="4.5"
+                        oninput="updateSliderValues()"
+                    >
+
+                </div>
+
+
+                <div class="slider-group">
+
+                    <div class="slider-header">
+
+                        <label>🚧 Drainage Stress</label>
+
+                        <strong>
+                            <span id="drainSliderValue">70</span>%
+                        </strong>
+
+                    </div>
+
+                    <input
+                        type="range"
+                        id="drainSlider"
+                        min="0"
+                        max="100"
+                        value="70"
+                        oninput="updateSliderValues()"
+                    >
+
+                </div>
+
+
+                <div class="slider-group">
+
+                    <div class="slider-header">
+
+                        <label>💧 Soil Moisture</label>
+
+                        <strong>
+                            <span id="soilSliderValue">80</span>%
+                        </strong>
+
+                    </div>
+
+                    <input
+                        type="range"
+                        id="soilSlider"
+                        min="0"
+                        max="100"
+                        value="80"
+                        oninput="updateSliderValues()"
+                    >
+
+                </div>
+
+
+                <button
+                    class="simulate-btn"
+                    onclick="runSimulation()"
+                >
+                    🎮 RUN SIMULATION
+                </button>
+
+            </div>
+
+
+            <div class="panel simulation-result">
+
+                <p class="small-label">
+                    SIMULATION RESULT
+                </p>
+
+                <div class="simulation-risk" id="simulationRisk">
+                    🟠 HIGH
+                </div>
+
+                <div class="simulation-score">
+                    <span id="simulationScore">72</span>
+                    <small>/100</small>
+                </div>
+
+                <div class="risk-change">
+
+                    Current:
+                    <strong>🟡 MODERATE</strong>
+
+                    →
+
+                    Simulated:
+                    <strong id="simulatedStatus">
+                        🟠 HIGH
+                    </strong>
+
+                </div>
+
+
+                <div class="simulation-message">
+
+                    <h3>🤖 AI Prediction</h3>
+
+                    <p id="simulationMessage">
+                        Increased rainfall and drainage stress
+                        may cause severe waterlogging in Zone 4.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         DRAINAGE MONITOR
+    ================================================= -->
+
+    <section id="drainage" class="page-section">
+
+        <div class="page-title">
+
+            <h1>🚧 Drainage Monitor</h1>
+
+            <p>
+                Monitor drainage capacity and detect stressed zones.
+            </p>
+
+        </div>
+
+
+        <div class="drainage-grid">
+
+            <div class="drain-card normal">
+
+                <div class="drain-header">
+                    <h3>Zone 1</h3>
+                    <span>🟢</span>
+                </div>
+
+                <p>Drainage Stress</p>
+
+                <h1>23%</h1>
+
+                <div class="progress">
+                    <div style="width:23%"></div>
+                </div>
+
+                <small>NORMAL</small>
+
+            </div>
+
+
+            <div class="drain-card warning">
+
+                <div class="drain-header">
+                    <h3>Zone 2</h3>
+                    <span>🟡</span>
+                </div>
+
+                <p>Drainage Stress</p>
+
+                <h1>51%</h1>
+
+                <div class="progress">
+                    <div style="width:51%"></div>
+                </div>
+
+                <small>MODERATE</small>
+
+            </div>
+
+
+            <div class="drain-card high">
+
+                <div class="drain-header">
+                    <h3>Zone 3</h3>
+                    <span>🟠</span>
+                </div>
+
+                <p>Drainage Stress</p>
+
+                <h1>76%</h1>
+
+                <div class="progress">
+                    <div style="width:76%"></div>
+                </div>
+
+                <small>HIGH STRESS</small>
+
+            </div>
+
+
+            <div class="drain-card critical">
+
+                <div class="drain-header">
+                    <h3>Zone 4</h3>
+                    <span>🔴</span>
+                </div>
+
+                <p>Drainage Stress</p>
+
+                <h1>94%</h1>
+
+                <div class="progress">
+                    <div style="width:94%"></div>
+                </div>
+
+                <small>CRITICAL</small>
+
+            </div>
+
+        </div>
+
+
+        <div class="panel drainage-alert">
+
+            <div class="alert-icon">
+                🚨
+            </div>
+
+            <div>
+
+                <h2>Drainage Stress Detected</h2>
+
+                <p>
+                    Zone 4 is operating at 94% stress.
+                    If heavy rainfall continues, overflow is
+                    likely within approximately 45 minutes.
+                </p>
+
+            </div>
+
+            <button
+                class="primary-btn"
+                onclick="showSection('authority')"
+            >
+                Take Action
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         MAP
+    ================================================= -->
+
+    <section id="map-section" class="page-section">
+
+        <div class="page-title">
+
+            <h1>🗺️ Flood Risk Map</h1>
+
+            <p>
+                Visualize flood-prone zones and important civic locations.
+            </p>
+
+        </div>
+
+
+        <div class="map-container">
+
+            <div id="map"></div>
+
+            <div class="map-legend">
+
+                <h3>Risk Level</h3>
+
+                <p>🟢 Low Risk</p>
+                <p>🟡 Moderate Risk</p>
+                <p>🟠 High Risk</p>
+                <p>🔴 Critical Risk</p>
+
+                <hr>
+
+                <p>🚧 Drainage Stress</p>
+                <p>🏥 Hospital</p>
+                <p>🏠 Shelter</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         CITIZEN REPORTS
+    ================================================= -->
+
+    <section id="reports" class="page-section">
+
+        <div class="page-title">
+
+            <h1>📱 Citizen Flood Reports</h1>
+
+            <p>
+                Report flooding, waterlogging and drainage problems.
+            </p>
+
+        </div>
+
+
+        <div class="report-grid">
+
+            <div class="panel">
+
+                <h2>Submit a Report</h2>
+
+                <div class="input-group">
+
+                    <label>📍 Location</label>
+
+                    <input
+                        type="text"
+                        id="reportLocation"
+                        placeholder="Enter location"
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>💧 Water Depth</label>
+
+                    <select id="waterDepth">
+
+                        <option>Less than 10 cm</option>
+                        <option>10 - 30 cm</option>
+                        <option>30 - 60 cm</option>
+                        <option>More than 60 cm</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>📝 Description</label>
+
+                    <textarea
+                        id="reportDescription"
+                        placeholder="Describe the problem..."
+                    ></textarea>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>📸 Upload Image</label>
+
+                    <input type="file" accept="image/*">
+
+                </div>
+
+
+                <button
+                    class="primary-btn full-btn"
+                    onclick="submitReport()"
+                >
+                    📤 Submit Report
+                </button>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h2>🤖 AI Verification</h2>
+
+                <div id="verificationResult">
+
+                    <div class="verification-icon">
+                        🔍
+                    </div>
+
+                    <h3>Waiting for report</h3>
+
+                    <p>
+                        Submit a citizen report to start
+                        AI verification.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <h2>Recent Reports</h2>
+
+            <div class="report-item">
+
+                <span>📍</span>
+
+                <div>
+                    <strong>Zone 4 Main Road</strong>
+                    <p>Waterlogging detected • 12 min ago</p>
+                </div>
+
+                <span class="verified">
+                    ✓ Verified
+                </span>
+
+            </div>
+
+
+            <div class="report-item">
+
+                <span>📍</span>
+
+                <div>
+                    <strong>Perambur</strong>
+                    <p>Drainage overflow • 24 min ago</p>
+                </div>
+
+                <span class="verified">
+                    ✓ Verified
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         SAFE ROUTES
+    ================================================= -->
+
+    <section id="routes" class="page-section">
+
+        <div class="page-title">
+
+            <h1>🚑 Safe Emergency Routes</h1>
+
+            <p>
+                Find safer routes for emergency response teams.
+            </p>
+
+        </div>
+
+
+        <div class="route-card panel">
+
+            <div class="route-point">
+
+                <span class="route-icon">🏥</span>
+
+                <div>
+                    <p>FROM</p>
+                    <h3>Government Hospital</h3>
+                </div>
+
+            </div>
+
+
+            <div class="route-line">
+                ↓
+            </div>
+
+
+            <div class="route-point">
+
+                <span class="route-icon">🏠</span>
+
+                <div>
+                    <p>TO</p>
+                    <h3>Emergency Shelter A</h3>
+                </div>
+
+            </div>
+
+
+            <div class="route-result">
+
+                <div>
+                    <strong>4.2 km</strong>
+                    <span>Distance</span>
+                </div>
+
+                <div>
+                    <strong>12 min</strong>
+                    <span>Estimated Time</span>
+                </div>
+
+                <div>
+                    <strong>38 min</strong>
+                    <span>Safe Window</span>
+                </div>
+
+                <div class="safe">
+                    🟢 SAFE ROUTE
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <h2>⚠️ Avoid These Roads</h2>
+
+            <div class="road-warning">
+
+                <strong>Road 12</strong>
+
+                <span>
+                    🔴 Severe Waterlogging
+                </span>
+
+            </div>
+
+
+            <div class="road-warning">
+
+                <strong>Zone 4 Main Road</strong>
+
+                <span>
+                    🟠 Rising Water Level
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         AUTHORITY PANEL
+    ================================================= -->
+
+    <section id="authority" class="page-section">
+
+        <div class="page-title">
+
+            <h1>🏛️ Authority Action Center</h1>
+
+            <p>
+                AI-prioritized civic actions for emergency response.
+            </p>
+
+        </div>
+
+
+        <div class="priority-grid">
+
+            <div class="authority-card critical">
+
+                <span class="priority-tag">
+                    PRIORITY 1
+                </span>
+
+                <h2>🚧 Clear Zone 4 Drainage</h2>
+
+                <p>
+                    Drainage stress: 94%
+                </p>
+
+                <p>
+                    Estimated overflow:
+                    <strong>45 minutes</strong>
+                </p>
+
+                <button onclick="completeAction(this)">
+                    Mark Action Completed
+                </button>
+
+            </div>
+
+
+            <div class="authority-card high">
+
+                <span class="priority-tag">
+                    PRIORITY 2
+                </span>
+
+                <h2>🚨 Alert Residents</h2>
+
+                <p>
+                    2,400 residents potentially affected.
+                </p>
+
+                <button onclick="completeAction(this)">
+                    Send Alert
+                </button>
+
+            </div>
+
+
+            <div class="authority-card medium">
+
+                <span class="priority-tag">
+                    PRIORITY 3
+                </span>
+
+                <h2>🏠 Prepare Shelter A</h2>
+
+                <p>
+                    Capacity: 500 people.
+                </p>
+
+                <button onclick="completeAction(this)">
+                    Activate Shelter
+                </button>
+
+            </div>
+
+
+            <div class="authority-card medium">
+
+                <span class="priority-tag">
+                    PRIORITY 4
+                </span>
+
+                <h2>🚧 Restrict Road 12</h2>
+
+                <p>
+                    Severe waterlogging predicted.
+                </p>
+
+                <button onclick="completeAction(this)">
+                    Restrict Road
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTION RESULT -->
+
+        <div class="panel action-result">
+
+            <h2>🔄 Action → Result Monitoring</h2>
+
+            <div class="action-flow">
+
+                <div>
+                    <span>BEFORE</span>
+                    <strong>82 cm</strong>
+                    <p>Water Level</p>
+                </div>
+
+                <div class="arrow">
+                    →
+                </div>
+
+                <div>
+                    <span>ACTION</span>
+                    <strong>🚧</strong>
+                    <p>Drain Cleared</p>
+                </div>
+
+                <div class="arrow">
+                    →
+                </div>
+
+                <div>
+                    <span>AFTER</span>
+                    <strong>61 cm</strong>
+                    <p>Water Level</p>
+                </div>
+
+                <div class="result-success">
+                    Risk Reduced
+                    <strong>HIGH → MODERATE</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         FOOTER
+    ================================================= -->
+
+    <footer>
+
+        <div>
+            🌊 <strong>FloodGuard AI</strong>
+        </div>
+
+        <p>
+            AI-Powered Civic Decision Support System
+        </p>
+
+        <p>
+            Prototype • S-47
+        </p>
+
+    </footer>
+
+</main>
+
+
+<!-- JavaScript -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
